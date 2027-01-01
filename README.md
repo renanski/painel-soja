@@ -8,11 +8,6 @@ e mostra o ano recorde.
 2. Abra o arquivo soja.py no IDLE e aperte F5 (precisa de internet).
 3. Feche a janela do gráfico para encerrar.
 
-Os dados de Luís Eduardo Magalhães usados abaixo foram
-consultados à parte, direto na API do IBGE.
-## Fonte
-IBGE, Produção Agrícola Municipal (tabela 1612).
-
 ## Uso de IA
 Escrevi com ajuda de IA. Conferi o valor de 2024
 com outra fonte.
