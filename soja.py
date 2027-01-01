@@ -1,39 +1,32 @@
 import json
 from urllib.request import urlopen
-
-# tabela 1612, Barreiras (2903201), toneladas (214), soja (2713)
-url = "https://apisidra.ibge.gov.br/values/t/1612/n6/2903201/v/214/p/all/c81/2713"
-
-with urlopen(url) as resposta:
-    dados = json.load(resposta)
-
-for linha in dados[1:]:
-    print(linha["D3N"], "-", linha["V"])
-
-maior = 0
-ano_maior = ""
-
-for linha in dados[1:]:
-    if linha["V"] != "-":
-        valor = int(linha["V"])
-        if valor > maior:
-            maior = valor
-            ano_maior = linha["D3N"]
-
-print("Recorde:", ano_maior, maior)
-
 import matplotlib.pyplot as plt
 
-anos = []
-producao = []
+def buscar(codigo):
+    url = f"https://apisidra.ibge.gov.br/values/t/1612/n6/{codigo}/v/214/p/all/c81/2713"
+    with urlopen(url) as resposta:
+        dados = json.load(resposta)
 
-for linha in dados[1:]:
-    if linha["V"] != "-":
-        anos.append(int(linha["D3N"]))
-        producao.append(int(linha["V"]))
+    producao = {}
+    for linha in dados[1:]:
+        if linha["V"].isdigit():   # pula "-", "..." e outros símbolos
+            producao[int(linha["D3N"])] = int(linha["V"])
+    return producao
 
-plt.plot(anos, producao)
-plt.title("Produção de soja em Barreiras (BA)")
+barreiras = buscar("2903201")
+lem = buscar("2919553")
+
+for ano in [2000, 2001]:
+    total = barreiras.get(ano, 0) + lem.get(ano, 0)
+    print(ano, "- soma das duas:", total)
+
+maior = max(barreiras, key=barreiras.get)
+print("Recorde de Barreiras:", maior, barreiras[maior])
+
+plt.plot(barreiras.keys(), barreiras.values(), label="Barreiras")
+plt.plot(lem.keys(), lem.values(), label="Luís Eduardo Magalhães")
+plt.title("Produção de soja")
 plt.xlabel("Ano")
 plt.ylabel("Toneladas")
+plt.legend()
 plt.show()
