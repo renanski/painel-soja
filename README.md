@@ -1,7 +1,11 @@
-# Painel da soja em Barreiras (BA)
+# Painel da soja em Barreiras e Luís Eduardo Magalhães (BA)
 
-Busca no IBGE a produção anual de soja em toneladas
-e mostra o ano recorde.
+Busca no IBGE a produção anual de soja em toneladas,
+mostra o recorde de Barreiras e compara as duas cidades
+em um gráfico.
+
+## Fonte
+IBGE, Produção Agrícola Municipal (tabela 1612).
 
 ## Como rodar
 1. Instale a biblioteca: py -m pip install matplotlib
