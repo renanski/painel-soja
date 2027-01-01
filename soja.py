@@ -21,3 +21,19 @@ for linha in dados[1:]:
             ano_maior = linha["D3N"]
 
 print("Recorde:", ano_maior, maior)
+
+import matplotlib.pyplot as plt
+
+anos = []
+producao = []
+
+for linha in dados[1:]:
+    if linha["V"] != "-":
+        anos.append(int(linha["D3N"]))
+        producao.append(int(linha["V"]))
+
+plt.plot(anos, producao)
+plt.title("Produção de soja em Barreiras (BA)")
+plt.xlabel("Ano")
+plt.ylabel("Toneladas")
+plt.show()
