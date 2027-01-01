@@ -4,8 +4,12 @@ Busca no IBGE a produção anual de soja em toneladas
 e mostra o ano recorde.
 
 ## Como rodar
-Abra o arquivo soja.py no IDLE e aperte F5 (precisa de internet).
+1. Instale a biblioteca: py -m pip install matplotlib
+2. Abra o arquivo soja.py no IDLE e aperte F5 (precisa de internet).
+3. Feche a janela do gráfico para encerrar.
 
+Os dados de Luís Eduardo Magalhães usados abaixo foram
+consultados à parte, direto na API do IBGE.
 ## Fonte
 IBGE, Produção Agrícola Municipal (tabela 1612).
 
