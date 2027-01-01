@@ -22,3 +22,5 @@ Somando os dois municípios, a produção caiu cerca de 6,5%
 (de 567.804 para 530.896 t). A área plantada cresceu 10%,
 e o rendimento caiu cerca de 15%. A causa da queda no
 rendimento ainda não foi investigada.
+
+![Gráfico da produção de soja](grafico.png)
